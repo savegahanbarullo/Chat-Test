@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messenger test</title>
+  <style>
+    :root {
+      --bg: #f4f6f9; --surface: #ffffff; --ink: #16202b; --muted: #5d6b7a;
+      --line: #d6dde5; --accent: #ff4f1f; --accent-ink: #ffffff; --focus: #0a5aa8;
+      --placeholder: #9aa6b2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101820; --surface: #182431; --ink: #e8eef4; --muted: #9fb0c0;
+        --line: #2b3c4e; --accent: #ff7a52; --accent-ink: #161616; --focus: #6db3f2;
+        --placeholder: #66788a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.5; }
+    .wrap { width: min(820px, 100% - 2rem); margin: 0 auto; padding: 2rem 0 3rem; }
+    .brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; }
+    .logo { width: 2.25rem; height: 2.25rem; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
+      display: grid; place-items: center; font-weight: 700; }
+    .brand p { margin: 0; line-height: 1.2; }
+    .brand small { color: var(--muted); }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.75rem, 4vw, 2.4rem); letter-spacing: -.02em; }
+    .intro { margin: 0 0 2rem; color: var(--muted); max-width: 60ch; }
+    h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
+    .hint { margin: 0 0 1rem; color: var(--muted); font-size: .92rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: .85rem; color: var(--muted); font-weight: 600; padding: 0 .5rem .5rem 0; }
+    td { padding: .25rem .5rem .25rem 0; vertical-align: middle; }
+    td.num { width: 2rem; color: var(--muted); }
+    td.del { width: 2.5rem; padding-right: 0; }
+    input[type=text] { width: 100%; font: inherit; padding: .55rem .65rem; color: var(--ink); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 6px; }
+    input::placeholder { color: var(--placeholder); }
+    input:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; align-items: center; }
+    button { font: inherit; font-weight: 600; padding: .6rem 1.1rem; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    button.icon { padding: .45rem .7rem; }
+    button:hover { filter: brightness(.96); }
+    #estado { color: var(--muted); font-size: .92rem; }
+    pre { margin: 0; padding: 1rem; overflow-x: auto; background: var(--bg); border: 1px solid var(--line);
+      border-radius: 6px; font-size: .88rem; }
+    section + section { margin-top: 1.75rem; }
+    footer { margin-top: 2.5rem; color: var(--muted); font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">G</div>
+      <p><strong>Genesys Cloud Messenger</strong><br><small>Participant data test page</small></p>
+    </div>
+
+    <h1>Messenger test page</h1>
+    <p class="intro">Configure the custom attributes sent to Genesys Cloud as participant data, then open the Messenger to start a conversation.</p>
+
+    <section class="card" aria-labelledby="attrs">
+      <h2 id="attrs">Custom attributes</h2>
+      <p class="hint">Values in grey are defaults. Rows with an empty key or value are ignored.</p>
+      <table>
+        <thead><tr><th>#</th><th>Key</th><th>Value</th><th></th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+      <div class="row-actions">
+        <button type="button" id="add">Add attribute</button>
+        <button type="button" class="primary" id="apply">Apply to Messenger</button>
+        <button type="button" id="reset">Reset to defaults</button>
+        <span id="estado" role="status" aria-live="polite">Loading Messenger…</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="payload">
+      <h2 id="payload">Payload sent with Database.set</h2>
+      <pre id="json" aria-live="polite"></pre>
+    </section>
+
+    <footer>AI Solution &amp; Services · Messenger test environment</footer>
+  </div>
+
+  <!-- Genesys Web Messenger -->
+  <script type="text/javascript" charset="utf-8">
+    (function (g, e, n, es, ys) {
+      g['_genesysJs'] = e;
+      g[e] = g[e] || function () {
+        (g[e].q = g[e].q || []).push(arguments)
+      };
+      g[e].t = 1 * new Date();
+      g[e].c = es;
+      ys = document.createElement('script'); ys.async = 1; ys.src = n; ys.charset = 'utf-8'; document.head.appendChild(ys);
+    })(window, 'Genesys', 'https://apps.mypurecloud.de/genesys-bootstrap/genesys.min.js', {
+      environment: 'prod-euc1',
+      deploymentId: '1396f3fc-2201-4647-9d4c-676fe00c7609'
+    });
+  </script>
+
+  <script>
+    (function () {
+      // Edit these defaults to match the attributes your flow reads (Flow.* / participant data).
+      var DEFAULTS = [
+        { key: 'country',  value: 'ESP' },
+        { key: 'language', value: 'es-ES' },
+        { key: 'source',   value: 'web' }
+      ];
+
+      var filas = document.getElementById('filas');
+      var estado = document.getElementById('estado');
+      var salida = document.getElementById('json');
+
+      function addRow(key, value, isDefault) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="num"></td>' +
+          '<td><input type="text" class="k" aria-label="Key" autocomplete="off"></td>' +
+          '<td><input type="text" class="v" aria-label="Value" autocomplete="off"></td>' +
+          '<td class="del"><button type="button" class="icon" aria-label="Remove row">✕</button></td>';
+        var k = tr.querySelector('.k'), v = tr.querySelector('.v');
+        if (isDefault) { k.placeholder = key; v.placeholder = value; } else { k.value = key || ''; v.value = value || ''; }
+        k.dataset.def = isDefault ? key : '';
+        v.dataset.def = isDefault ? value : '';
+        tr.querySelector('button').addEventListener('click', function () { tr.remove(); renumber(); render(); });
+        k.addEventListener('input', render); v.addEventListener('input', render);
+        filas.appendChild(tr); renumber();
+      }
+
+      function renumber() {
+        Array.prototype.forEach.call(filas.rows, function (r, i) { r.querySelector('.num').textContent = i + 1; });
+      }
+
+      // Grey placeholder = default; if the field is left empty, the default is used.
+      function collect() {
+        var attrs = {};
+        Array.prototype.forEach.call(filas.rows, function (r) {
+          var k = r.querySelector('.k'), v = r.querySelector('.v');
+          var key = (k.value || k.dataset.def || '').trim();
+          var val = (v.value || v.dataset.def || '').trim();
+          if (key && val) attrs[key] = val;
+        });
+        return attrs;
+      }
+
+      function payload() { return { messaging: { customAttributes: collect() } }; }
+      function render() { salida.textContent = JSON.stringify(payload(), null, 2); }
+
+      function loadDefaults() {
+        filas.innerHTML = '';
+        DEFAULTS.forEach(function (d) { addRow(d.key, d.value, true); });
+        render();
+      }
+
+      document.getElementById('add').addEventListener('click', function () { addRow('', '', false); });
+      document.getElementById('reset').addEventListener('click', function () { loadDefaults(); estado.textContent = 'Defaults restored.'; });
+
+      document.getElementById('apply').addEventListener('click', function () {
+        var data = payload();
+        render();
+        try {
+          Genesys('command', 'Database.set', data,
+            function () {
+              estado.textContent = 'Attributes applied. Opening Messenger…';
+              Genesys('command', 'Messenger.open', {}, function () {}, function () {
+                estado.textContent = 'Attributes applied, but Messenger could not be opened.';
+              });
+            },
+            function (err) { estado.textContent = 'Database.set failed: ' + (err && err.message ? err.message : 'unknown error'); }
+          );
+        } catch (e) {
+          estado.textContent = 'Messenger is not available.';
+        }
+      });
+
+      try {
+        Genesys('subscribe', 'Messenger.ready', function () { estado.textContent = 'Messenger ready.'; });
+      } catch (e) { estado.textContent = 'Messenger failed to load.'; }
+
+      loadDefaults();
+    })();
+  </script>
+</body>
+</html>
